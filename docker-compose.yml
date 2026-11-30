@@ -1,0 +1,19 @@
+services:
+  voice-khata:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      GNANI_API_KEY: ${GNANI_API_KEY:-}
+      LEDGER_KEY: ${LEDGER_KEY:-}
+      STT_MODEL: ${STT_MODEL:-prisma-v3.0}
+      STT_LANG: ${STT_LANG:-hi-IN}
+      TTS_MODEL: ${TTS_MODEL:-timbre-v3.0}
+      TTS_VOICE: ${TTS_VOICE:-}
+      TTS_LANG: ${TTS_LANG:-hi-IN}
+      AUDIO_OUT: ${AUDIO_OUT:-puck}
+      DEBUG_AUDIO: ${DEBUG_AUDIO:-0}
+      DATA_DIR: /app/data
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

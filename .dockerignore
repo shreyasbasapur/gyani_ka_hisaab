@@ -1,0 +1,13 @@
+.env
+venv
+__pycache__
+node_modules
+frontend
+firmware
+*.wav
+*.m4a
+ledger.enc
+ledger.enc.old
+ledger.key
+data
+.git
